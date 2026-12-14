@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog de Marcas DAW</title>
+  <link rel="alternate" type="application/rss+xml" title="Blog de Marcas DAW (RSS)" href="https://alumnodaw.github.io/blog-daw/feed.xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Blog de Marcas DAW</h1>
+  <p>RSS es un formato basado en XML que publica las novedades de una web en un archivo.
+     Si te suscribes con un agregador, recibirás las noticias nuevas sin tener que visitar la página.</p>
+
+  <p>
+    <a class="rss" href="feed.xml">
+      <svg width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Icono RSS">
+        <rect width="32" height="32" rx="6" fill="#f26522"/>
+        <circle cx="9" cy="23" r="3" fill="#fff"/>
+        <path d="M6 13a13 13 0 0 1 13 13M6 6a20 20 0 0 1 20 20" fill="none" stroke="#fff" stroke-width="4"/>
+      </svg>
+      Suscríbete por RSS
+    </a>
+  </p>
+
+  <h2>Últimas noticias</h2>
+  <div id="contenedor-noticias">
+    <article>
+      <h3><a href="https://www.w3.org/news/2026/css-snapshot-2026-published-as-a-group-note">Publicado el CSS Snapshot 2026</a></h3>
+      <p>El grupo de trabajo de CSS reúne en un documento las especificaciones que forman el estado actual de CSS.</p>
+    </article>
+    <article>
+      <h3><a href="https://www.w3.org/news/2026/w3c-invites-implementations-of-html-ruby-markup-extensions/">El W3C pide implementaciones de las extensiones de marcado ruby para HTML</a></h3>
+      <p>La especificación amplía el modelo de HTML para las anotaciones ruby, usadas sobre todo en textos de Asia oriental.</p>
+    </article>
+  </div>
+
+  <script>
+    const contenedor = document.getElementById('contenedor-noticias');
+
+    fetch('feed.xml')
+      .then(respuesta => {
+        if (!respuesta.ok) throw new Error('No se encuentra feed.xml');
+        return respuesta.text();
+      })
+      .then(texto => {
+        const xml = new DOMParser().parseFromString(texto, 'application/xml');
+        if (xml.querySelector('parsererror')) throw new Error('XML mal formado');
+        contenedor.textContent = '';
+
+        xml.querySelectorAll('item').forEach(item => {
+          const dato = etiqueta => item.querySelector(etiqueta).textContent;
+          const articulo = document.createElement('article');
+          const titulo = document.createElement('h3');
+          const enlace = document.createElement('a');
+          const resumen = document.createElement('p');
+
+          enlace.href = dato('link');
+          enlace.textContent = dato('title');
+          resumen.textContent = dato('description');
+
+          titulo.append(enlace);
+          articulo.append(titulo, resumen);
+          contenedor.append(articulo);
+        });
+      })
+      .catch(error => console.warn(error.message)); // si falla, quedan las noticias escritas arriba
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+ <channel>
+  <title>Blog de Marcas DAW</title>
+  <link>https://alumnodaw.github.io/blog-daw/</link>
+  <description>Noticias sobre desarrollo web y lenguajes de marcas para 1.º de DAW</description>
+  <item>
+   <title>Publicado el CSS Snapshot 2026</title>
+   <link>https://www.w3.org/news/2026/css-snapshot-2026-published-as-a-group-note</link>
+   <pubDate>Wed, 02 Dec 2026 12:00:00 +0100</pubDate>
+   <description>El grupo de trabajo de CSS reúne en un documento las especificaciones que forman el estado actual de CSS.</description>
+   <guid>https://www.w3.org/news/2026/css-snapshot-2026-published-as-a-group-note</guid>
+  </item>
+  <item>
+   <title>El W3C pide implementaciones de las extensiones de marcado ruby para HTML</title>
+   <link>https://www.w3.org/news/2026/w3c-invites-implementations-of-html-ruby-markup-extensions/</link>
+   <pubDate>Wed, 02 Dec 2026 13:00:00 +0100</pubDate>
+   <description>La especificación amplía el modelo de HTML para las anotaciones ruby, usadas sobre todo en textos de Asia oriental.</description>
+   <guid>https://www.w3.org/news/2026/w3c-invites-implementations-of-html-ruby-markup-extensions/</guid>
+  </item>
+ </channel>
+</rss>
